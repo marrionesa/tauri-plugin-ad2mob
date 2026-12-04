@@ -1,9 +1,10 @@
 # Publishing runbook — crates.io & npm
 
 Step-by-step guide to release `tauri-plugin-ad2mob`. Both packages always ship
-the **same version** and the release is fully automated by GitHub Actions
-(`.github/workflows/publish.yml`); this document covers the manual details,
-the first-release setup and the recovery paths.
+the **same version**; publishing is triggered **by hand** through the
+`Publish` workflow (`workflow_dispatch` on `.github/workflows/publish.yml`,
+selecting the release tag — pushing a tag does NOT publish). This document
+covers the release procedure, the first-release setup and the recovery paths.
 
 ## Prerequisites (first release only)
 
@@ -51,19 +52,24 @@ the crate exactly as crates.io will).
 
 ```bash
 git add -A
-git commit -m "release: v0.2.0"
-git tag v0.2.0
-git push origin main --follow-tags
+git commit -m "release: vX.Y.Z"
+git tag vX.Y.Z
+git push origin master --follow-tags
 ```
 
-### 3. CI publishes both registries
+Pushing the tag does NOT publish anything — nothing is uploaded to crates.io
+or npmjs automatically.
 
-On the `v*` tag push, GitHub Actions:
+### 3. Run the Publish workflow by hand
 
-1. Checks the tag equals both package versions (fails otherwise).
-2. Runs `scripts/verify.sh` (crates job) or build + checks (npm job).
-3. `cargo publish --locked` → crates.io.
-4. `npm publish` → npm.
+GitHub Actions → *Publish* → **Run workflow** → select the release tag
+(`vX.Y.Z`) in the ref dropdown. On dispatch, each job:
+
+1. Cross-checks the selected tag against the versions in `Cargo.toml` and
+   `package.json` (refuses to publish otherwise).
+2. Runs the readiness checks (`scripts/check-contract.mjs` +
+   `scripts/check-publish.mjs`, and `verify.sh` in the crates job).
+3. Publishes: `cargo publish --locked` → crates.io; `npm publish` → npm.
 
 Watch the *Publish* workflow run on the Actions tab. When green:
 
