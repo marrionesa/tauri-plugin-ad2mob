@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Android: `mapConsentStatus` mapped the raw UMP values `1`/`2` with the iOS
+  numbering, so users outside the EEA/UK/Switzerland got `required` instead of
+  `notRequired` and every ad request rejected with `CONSENT_REQUIRED`. The two
+  cases are now swapped to match the Android UMP SDK (`NOT_REQUIRED=1`,
+  `REQUIRED=2`). iOS is untouched.
+
 ## [0.2.0] - Initial development release
 
 ### Added
@@ -48,6 +56,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Example application demonstrating initialize, consent, ATT, banner,
   interstitial, rewarded, events and cleanup.
 
-
-## Fix
-  Swap cases 1 and 2 in `mapConsentStatus` and fix the doc comments. iOS mapper untouched.

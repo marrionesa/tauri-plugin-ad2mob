@@ -15,11 +15,11 @@ package com.plugin.admob
 /** Consent status reported when the UMP state is not known yet (raw value 0). */
 const val CONSENT_STATUS_UNKNOWN = "unknown"
 
-/** Consent status reported when consent is still required (raw value 1). */
-const val CONSENT_STATUS_REQUIRED = "required"
-
-/** Consent status reported when consent is not required (raw value 2). */
+/** Consent status reported when consent is not required (raw value 1). */
 const val CONSENT_STATUS_NOT_REQUIRED = "notRequired"
+
+/** Consent status reported when consent is still required (raw value 2). */
+const val CONSENT_STATUS_REQUIRED = "required"
 
 /** Consent status reported when the user answered the consent form (raw value 3). */
 const val CONSENT_STATUS_OBTAINED = "obtained"
@@ -48,7 +48,7 @@ object AdmobRejectCodes {
 
 /**
  * Maps a raw Google UMP consent status integer
- * (`ConsentInformation.ConsentStatus`: UNKNOWN=0, REQUIRED=1, NOT_REQUIRED=2,
+ * (`ConsentInformation.ConsentStatus`: UNKNOWN=0, NOT_REQUIRED=1, REQUIRED=2,
  * OBTAINED=3) to the normalized string of the contract. Any unknown value
  * falls back to [CONSENT_STATUS_UNKNOWN].
  *
