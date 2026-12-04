@@ -57,8 +57,8 @@ object AdmobRejectCodes {
  */
 fun mapConsentStatus(consentStatus: Int?): String = when (consentStatus) {
     0 -> CONSENT_STATUS_UNKNOWN
-    1 -> CONSENT_STATUS_REQUIRED
-    2 -> CONSENT_STATUS_NOT_REQUIRED
+    1 -> CONSENT_STATUS_NOT_REQUIRED
+    2 -> CONSENT_STATUS_REQUIRED
     3 -> CONSENT_STATUS_OBTAINED
     else -> CONSENT_STATUS_UNKNOWN
 }

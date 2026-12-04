@@ -47,3 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   for Kotlin and Swift mapping layers.
 - Example application demonstrating initialize, consent, ATT, banner,
   interstitial, rewarded, events and cleanup.
+
+
+## Fix
+  Swap cases 1 and 2 in `mapConsentStatus` and fix the doc comments. iOS mapper untouched.
